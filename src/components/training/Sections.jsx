@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Button from "../ui/Button";
 import { isCloudinaryUrl, optimizeCloudinaryUrl } from "@/lib/cloudinaryLoader";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 const PALETTE_HEX = {
   orange: "#ff991b",
@@ -138,6 +139,8 @@ export default function Sections({ sectionsData = [] }) {
                     alt={sec.title}
                     fill
                     quality={90}
+                    placeholder="blur"
+                    blurDataURL={getBlurDataURL(imageSrc)}
                     sizes="(max-width: 768px) 150vw, 50vw"
                     className="object-cover"
                   />

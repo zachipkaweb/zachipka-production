@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "../ui/Button";
+import { BLUR_DATA_URLS } from "@/lib/blurPlaceholders";
 
 function MagneticButtonLink({ href, className, children, onClick }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -118,7 +119,10 @@ export default function Hero() {
         src="/images/hero/hero-poster.webp"
         alt="Скеледром Зачіпка"
         fill
-        priority
+        preload
+        fetchPriority="high"
+        placeholder="blur"
+        blurDataURL={BLUR_DATA_URLS.homeHero}
         sizes="100vw"
         className="object-cover"
       />

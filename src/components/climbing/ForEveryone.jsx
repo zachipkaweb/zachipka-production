@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 export default function ForEveryone() {
   return (
@@ -62,6 +63,8 @@ export default function ForEveryone() {
             alt="Тренування для новачків"
             width={746}
             height={702}
+            placeholder="blur"
+            blurDataURL={getBlurDataURL("/images/climbing/ForEveryone-one.webp")}
             className="
               absolute
               z-20
@@ -88,6 +91,8 @@ export default function ForEveryone() {
             alt="Тренування для досвідчених"
             width={608}
             height={515}
+            placeholder="blur"
+            blurDataURL={getBlurDataURL("/images/climbing/ForEveryone-two.webp")}
             className="
               absolute
               z-10

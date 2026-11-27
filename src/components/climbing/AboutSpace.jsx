@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BLUR_DATA_URLS } from "@/lib/blurPlaceholders";
+import { BLUR_DATA_URLS, getBlurDataURL } from "@/lib/blurPlaceholders";
 
 const zones = [
   { name: "БОЛДЕРИНГУ", img: "/images/climbing/Routes-b.webp" },
@@ -50,6 +50,8 @@ export default function AboutSpace() {
                   alt={`Зона для ${zone.name}`} 
                   fill 
                   quality={90}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL(zone.img)}
                   sizes="(max-width: 768px) 150vw, 50vw"
                   className="object-cover" 
                 />

@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import Image from "next/image";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -91,6 +92,8 @@ export default function Gallery() {
               alt={img.alt}
               fill
               quality={85}
+              placeholder="blur"
+              blurDataURL={getBlurDataURL(img.src)}
               sizes="(max-width: 768px) 90vw, (max-width: 1024px) 80vw, (max-width: 1280px) 65vw, 40vw"
               className="object-cover"
               loading="eager"

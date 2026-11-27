@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatEventDate } from "@/lib/dates";
 import cloudinaryLoader from "@/lib/cloudinaryLoader";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 import { FaStar } from 'react-icons/fa';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -104,6 +105,8 @@ export default function PastEvents({ pastEvents = [] }) {
                 alt={event.title}
                 fill
                 quality={85}
+                placeholder="blur"
+                blurDataURL={getBlurDataURL(event.coverImage)}
                 sizes="(max-width: 768px) 90vw, (max-width: 1024px) 60vw, 40vw"
                 className="object-cover"
                 loading="eager"

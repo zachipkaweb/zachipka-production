@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BLUR_DATA_URLS } from "@/lib/blurPlaceholders";
 
 export default function Hero() {
   return (
@@ -8,8 +9,11 @@ export default function Hero() {
           src="/images/find-us/bg.webp"
           alt="Скелелазіння"
           fill
-          priority
+          preload
+          fetchPriority="high"
           quality={95}
+          placeholder="blur"
+          blurDataURL={BLUR_DATA_URLS.findUsHero}
           sizes="(max-width: 768px) 200vw, 100vw"
           className="object-cover object-center"
         />

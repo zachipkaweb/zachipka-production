@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { getCachedPastEventBySlug } from "@/lib/cachedData";
 import { formatEventDate } from "@/lib/dates";
 import { isCloudinaryUrl, optimizeCloudinaryUrl } from "@/lib/cloudinaryLoader";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "../../shared-metadata";
 
 export async function generateMetadata({ params }) {
@@ -89,8 +90,11 @@ export default async function PastEventDetailsPage({ params }) {
                 unoptimized={isCloudinaryUrl(event.coverImage)}
                 alt={event.title}
                 fill
-                priority
+                preload
+                fetchPriority="high"
                 quality={90}
+                placeholder="blur"
+                blurDataURL={getBlurDataURL(event.coverImage)}
                 sizes="(max-width: 768px) 150vw, 500px"
                 className="object-cover"
               />
@@ -136,6 +140,8 @@ export default async function PastEventDetailsPage({ params }) {
                   alt={`${event.title} фото ${idx + 1}`}
                   fill
                   quality={90}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL(imgUrl)}
                   sizes="(max-width: 768px) 150vw, 60vw"
                   className="object-cover"
                 />

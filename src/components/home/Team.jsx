@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import cloudinaryLoader from "@/lib/cloudinaryLoader";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 // -----------------------------------------------------------------------------
 // Responsive slide calculations & custom directional cursor assets
@@ -217,8 +218,10 @@ export default function Team({teamMembers=[]}) {
                   src={member.firstImage}
                   alt={member.name}
                   fill
-                  priority={i === 0}
+                  loading={i === 0 ? "eager" : "lazy"}
                   quality={90}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL(member.firstImage)}
                   draggable={false}
                   sizes="(max-width: 768px) 150vw, 50vw"
                   className="team-card__img select-none object-cover"
@@ -273,8 +276,10 @@ export default function Team({teamMembers=[]}) {
                   src={member.firstImage}
                   alt={member.name}
                   fill
-                  priority={i === 0}
+                  loading={i === 0 ? "eager" : "lazy"}
                   quality={90}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL(member.firstImage)}
                   draggable={false}
                   sizes="(max-width: 1024px) 50vw, 33vw"
                   className="team-card__img select-none object-cover"
@@ -285,6 +290,8 @@ export default function Team({teamMembers=[]}) {
                   alt={member.name}
                   fill
                   quality={90}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL(member.lastImage)}
                   draggable={false}
                   sizes="(max-width: 1024px) 50vw, 33vw"
                   className="team-card__img_t select-none object-cover"

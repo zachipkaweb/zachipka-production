@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import { BLUR_DATA_URLS } from "@/lib/blurPlaceholders";
 import { FaPhoneAlt, FaEnvelope, FaInstagram, FaTelegramPlane } from 'react-icons/fa';
 
 /**
@@ -72,8 +73,11 @@ export default  function Hero() {
         src="/images/contacts/hero.webp"
         alt="Скеледром Зачіпка контакти"
         fill
-        priority
+        preload
+        fetchPriority="high"
         quality={95}
+        placeholder="blur"
+        blurDataURL={BLUR_DATA_URLS.contactsHero}
         sizes="(max-width: 768px) 200vw, 100vw"
         className="object-cover object-center pointer-events-none"
       />

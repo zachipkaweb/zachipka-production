@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 export default function RelaxZone() {
   return (
@@ -35,6 +36,8 @@ export default function RelaxZone() {
               alt="Скелелазний рельєф"
               width={2932}
               height={2484}
+              placeholder="blur"
+              blurDataURL={getBlurDataURL("/images/climbing/chill-one.webp")}
               sizes="(max-width: 768px) 94vw, 75vw"
               className="w-full h-auto object-contain"
             />
@@ -46,6 +49,8 @@ export default function RelaxZone() {
               alt="Зона відпочинку"
               width={2424}
               height={1539}
+              placeholder="blur"
+              blurDataURL={getBlurDataURL("/images/climbing/chill-two.webp")}
               sizes="(max-width: 768px) 74vw, 55vw"
               className="w-full h-auto object-contain"
             />

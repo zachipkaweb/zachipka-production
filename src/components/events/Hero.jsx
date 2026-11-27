@@ -1,16 +1,22 @@
 import Image from "next/image";
 import Button from "../ui/Button";
 import { isCloudinaryUrl, optimizeCloudinaryUrl } from "@/lib/cloudinaryLoader";
+import { BLUR_DATA_URLS, getBlurDataURL } from "@/lib/blurPlaceholders";
 
 export default function Hero({ featuredEvent, isUpcoming }) {
+  const featuredCover = featuredEvent?.coverImage || "/images/events/events-up.webp";
+
   return (
     <section className="relative h-svh w-full overflow-hidden text-white flex items-end pt-24 pb-10 sm:pb-14 lg:pb-16">
       <Image
         src="/images/events/events-hero.webp"
         alt="Події в Зачіпці"
         fill
-        priority
+        preload
+        fetchPriority="high"
         quality={95}
+        placeholder="blur"
+        blurDataURL={BLUR_DATA_URLS.eventsHero}
         sizes="(max-width: 768px) 250vw, 100vw"
         className="object-cover"
       />
@@ -35,11 +41,15 @@ export default function Hero({ featuredEvent, isUpcoming }) {
           <div className="w-full hidden md:block max-w-85 sm:max-w-95 lg:max-w-100 shrink-0 relative aspect-3/4 overflow-hidden shadow-2xl self-start lg:self-end">
             {isUpcoming ? (
               <Image
-              src={optimizeCloudinaryUrl(featuredEvent.coverImage || "/images/events/events-up.webp", 1000)}
+              src={optimizeCloudinaryUrl(featuredCover, 1000)}
               unoptimized={isCloudinaryUrl(featuredEvent.coverImage)}
-            alt={featuredEvent.title}
+              alt={featuredEvent.title}
               fill
+              preload
+              fetchPriority="high"
               quality={90}
+              placeholder="blur"
+              blurDataURL={getBlurDataURL(featuredCover)}
               sizes="(max-width: 1024px) 150vw, 500px"
               className="object-cover"
             />
@@ -50,7 +60,11 @@ export default function Hero({ featuredEvent, isUpcoming }) {
               unoptimized={isCloudinaryUrl(featuredEvent.coverImage)}
               alt={featuredEvent.title}
               fill
+              preload
+              fetchPriority="high"
               quality={90}
+              placeholder="blur"
+              blurDataURL={getBlurDataURL(featuredEvent.coverImage)}
               sizes="(max-width: 1024px) 150vw, 500px"
               className="object-cover"
             />

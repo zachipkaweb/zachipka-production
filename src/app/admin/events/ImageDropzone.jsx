@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import Image from 'next/image';
+import { getBlurDataURL } from '@/lib/blurPlaceholders';
 import { getCloudinaryUploadParamsAction } from '../actions';
 
 /**
@@ -273,6 +274,8 @@ export default function ImageDropzone({
                 src={urls[0]}
                 alt="Головне фото"
                 fill
+                placeholder="blur"
+                blurDataURL={getBlurDataURL(urls[0])}
                 sizes="64px"
                 className="object-cover"
               />
@@ -320,6 +323,8 @@ export default function ImageDropzone({
                 src={url}
                 alt={`Прев'ю ${idx + 1}`}
                 fill
+                placeholder="blur"
+                blurDataURL={getBlurDataURL(url)}
                 sizes="80px"
                 className="object-cover"
               />

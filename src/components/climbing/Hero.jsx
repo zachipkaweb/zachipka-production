@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import { BLUR_DATA_URLS } from "@/lib/blurPlaceholders";
 
 export default function Hero() {
   return (
@@ -9,8 +10,11 @@ export default function Hero() {
         src="/images/climbing/hero.webp"
         alt="Скеледром Зачіпка"
         fill
-        priority
+        preload
+        fetchPriority="high"
         quality={95}
+        placeholder="blur"
+        blurDataURL={BLUR_DATA_URLS.climbingHero}
         sizes="(max-width: 768px) 250vw, 100vw"
       />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

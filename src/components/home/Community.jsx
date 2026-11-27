@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ButtonLink from "../ui/ButtonLink";
+import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 const cards = [
   {
@@ -74,6 +75,8 @@ export default function Community() {
                 alt={card.title}
                 fill
                 quality={90}
+                placeholder="blur"
+                blurDataURL={getBlurDataURL(card.image)}
                 sizes="(max-width: 640px) 150vw, (max-width: 1024px) 75vw, 50vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />

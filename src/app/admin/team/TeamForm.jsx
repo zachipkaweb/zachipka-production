@@ -2,6 +2,7 @@
 
 import { useState, useTransition, useRef } from 'react';
 import Image from 'next/image';
+import { getBlurDataURL } from '@/lib/blurPlaceholders';
 import { useRouter } from 'next/navigation';
 import { updateTeamAction, deleteTeamAction, addTeamAction } from './actions';
 import ImageDropzone from '../events/ImageDropzone';
@@ -264,6 +265,8 @@ export default function TeamForm({ initialTeam = [] }) {
                             src={item.firstImage}
                             alt={item.name}
                             fill
+                            placeholder="blur"
+                            blurDataURL={getBlurDataURL(item.firstImage)}
                             sizes="(max-width: 640px) 100vw, 400px"
                             className="object-cover"
                           />
@@ -285,6 +288,8 @@ export default function TeamForm({ initialTeam = [] }) {
                             src={item.lastImage}
                             alt={`${item.name} hover`}
                             fill
+                            placeholder="blur"
+                            blurDataURL={getBlurDataURL(item.lastImage)}
                             sizes="(max-width: 640px) 100vw, 400px"
                             className="object-cover"
                           />

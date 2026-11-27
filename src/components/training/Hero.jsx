@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BLUR_DATA_URLS } from "@/lib/blurPlaceholders";
 
 export default function Hero() {
   return (
@@ -8,8 +9,11 @@ export default function Hero() {
         src="/images/training/training-hero.webp"
         alt="Тренування в скеледромі"
         fill
-        priority
+        preload
+        fetchPriority="high"
         quality={95}
+        placeholder="blur"
+        blurDataURL={BLUR_DATA_URLS.trainingHero}
         sizes="(max-width: 768px) 250vw, 100vw"
       />
       <div className="absolute inset-0 bg-black/35" />
