@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 export default function AboutClimbing() {
   return (
@@ -24,8 +23,6 @@ export default function AboutClimbing() {
             alt="Скелелазіння"
             width={2560}
             height={2097}
-            placeholder="blur"
-            blurDataURL={getBlurDataURL("/images/climbing/AboutClimbing.webp")}
             sizes="(max-width: 768px) 90vw, (max-width: 1280px) 50vw, 860px"
             className="w-full h-auto object-contain"
           />

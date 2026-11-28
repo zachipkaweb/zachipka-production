@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Button from "../ui/Button";
-import { getBlurDataURL } from "@/lib/blurPlaceholders";
 
 export default function First_class() {
   return (
@@ -46,8 +45,6 @@ export default function First_class() {
               src="/images/hero/hook.webp"
               alt="Зачіпки"
               fill
-              placeholder="blur"
-              blurDataURL={getBlurDataURL("/images/hero/hook.webp")}
               sizes="(min-width: 1280px) 900px, (min-width: 1024px) 780px, (min-width: 768px) 580px, (min-width: 640px) 460px, 340px"
               className="object-contain ms-0 md:ms-24"
             />
