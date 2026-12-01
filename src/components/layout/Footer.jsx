@@ -110,9 +110,8 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="relative z-10 mt-8 sm:mt-10 pt-5 border-t border-gray/15">
-        <div className="container mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-4 text-xs font-semibold tracking-wider text-gray/70">
-          <span>© 2026 ZACHIPKA. ALL RIGHTS RESERVED.</span>
+      <div className="relative z-10 mt-6">
+        <div className="container mx-auto flex flex-col sm:flex-row items-start sm:items-center sm:justify-end gap-2 px-4 text-xs font-semibold tracking-wider text-gray/70">
           <span>
             DEVELOPED BY{" "}
             <a

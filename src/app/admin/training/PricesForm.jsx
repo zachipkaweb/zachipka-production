@@ -524,12 +524,13 @@ export default function PricesForm({ initialData }) {
         </div>
 
         {subscriptions.length > 0 && (
-          <div className="hidden md:flex items-center gap-4 px-4 text-[10px] font-bold uppercase tracking-wider text-gray/40">
+          <div className="hidden lg:flex items-center gap-4 px-4 text-[10px] font-bold uppercase tracking-wider text-gray/40">
             <span className="w-7">#</span>
             <span className="flex-1">Назва абонемента</span>
-            <span className="w-52 text-center">Вартість / Період</span>
-            <span className="w-48 text-center">Статус</span>
-            <span className="w-16 text-right">Дія</span>
+            <span className="flex-1">Посилання (URL)</span>
+            <span className="w-40 text-start">Вартість / Період</span>
+            <span className="w-36 text-start">Статус</span>
+            <span className="w-16 text-start">Дія</span>
           </div>
         )}
 
@@ -537,16 +538,16 @@ export default function PricesForm({ initialData }) {
           {subscriptions.map((item, index) => (
             <div
               key={item.id}
-              className=" bg-white p-3 sm:p-4 flex flex-col md:flex-row md:items-center gap-3 sm:gap-4 transition-colors hover:border-gray/40"
+              className="bg-white p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center gap-3 sm:gap-4 transition-colors hover:border-gray/40"
             >
-              <span className="text-xs font-bold text-gray/40 w-7 shrink-0 hidden md:inline-block">
+              <span className="text-xs font-bold text-gray/40 w-7 shrink-0 hidden lg:inline-block">
                 #{index + 1}
               </span>
 
-              <div className="flex-1 min-w-50">
+              <div className="flex-1 min-w-44">
                 <label
                   htmlFor={`title_${item.id}`}
-                  className="block text-[9px] font-bold uppercase tracking-wider text-gray/40 mb-1 md:hidden"
+                  className="block text-[9px] font-bold uppercase tracking-wider text-gray/40 mb-1 lg:hidden"
                 >
                   Назва абонемента
                 </label>
@@ -561,7 +562,24 @@ export default function PricesForm({ initialData }) {
                 />
               </div>
 
-              <div className="flex flex-wrap md:flex-nowrap items-center justify-between md:justify-end gap-3 shrink-0">
+              <div className="flex-1 min-w-44">
+                <label
+                  htmlFor={`crmUrl_${item.id}`}
+                  className="block text-[9px] font-bold uppercase tracking-wider text-gray/40 mb-1 lg:hidden"
+                >
+                  Посилання (URL)
+                </label>
+                <input
+                  id={`crmUrl_${item.id}`}
+                  name={`crmUrl_${item.id}`}
+                  type="url"
+                  defaultValue={item.crmUrl || ''}
+                  placeholder="https://zachipka.gymsatellite.com/clients/auth"
+                  className="w-full text-xs text-gray bg-gray/5 border border-gray/20 focus:border-gray focus:outline-none focus:bg-yellow/10 px-2.5 py-2 transition-colors"
+                />
+              </div>
+
+              <div className="flex flex-wrap lg:flex-nowrap items-center justify-between lg:justify-end gap-3 shrink-0">
                 <div className="bg-yellow/20 flex items-center border border-gray/10">
                   <input
                     id={`price_${item.id}`}
@@ -573,7 +591,7 @@ export default function PricesForm({ initialData }) {
                     required
                     title="Вартість"
                     placeholder="0"
-                    className="w-24 sm:w-28 text-base sm:text-lg font-bold uppercase text-gray bg-transparent text-right focus:outline-none focus:bg-white/50 px-2 py-1.5"
+                    className="w-24 text-base sm:text-lg font-bold uppercase text-gray bg-transparent text-right focus:outline-none focus:bg-white/50 px-2 py-1.5"
                   />
                   <input
                     id={`period_${item.id}`}
@@ -583,11 +601,11 @@ export default function PricesForm({ initialData }) {
                     required
                     placeholder="ГРН"
                     title="Період або формат"
-                    className="w-20 sm:w-24 text-base sm:text-lg font-bold uppercase text-gray/70 bg-transparent text-left focus:outline-none focus:bg-white/50 px-2 py-1.5 border-l border-gray/20"
+                    className="w-16 text-base sm:text-lg font-bold uppercase text-gray/70 bg-transparent text-left focus:outline-none focus:bg-white/50 px-2 py-1.5 border-l border-gray/20"
                   />
                 </div>
 
-                <div className="w-auto md:w-48 flex justify-center">
+                <div className="w-auto lg:w-36 flex justify-center">
                   <ActiveToggle id={item.id} defaultActive={item.isActive} />
                 </div>
 

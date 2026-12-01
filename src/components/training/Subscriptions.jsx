@@ -1,7 +1,8 @@
-
 import Link from "next/link";
 
-export default function Subscriptions({subscriptionsData=[]}) {
+const DEFAULT_SUBSCRIPTION_URL = "https://zachipka.gymsatellite.com/clients/auth";
+
+export default function Subscriptions({ subscriptionsData = [] }) {
   return (
     <section className="relative pt-16 sm:pt-24 lg:pt-32 w-full bg-gray text-white overflow-hidden">
       <div className="pointer-events-none absolute inset-0 z-0 bg-[url('/noise.png')] bg-repeat opacity-[0.04]" />
@@ -24,29 +25,23 @@ export default function Subscriptions({subscriptionsData=[]}) {
         </div>
       </div>
 
-      <div className="flex mt-12 sm:mt-20 lg:mt-32 flex-col border-t-2 border-yellow">
+      <div className="relative z-10 flex mt-12 sm:mt-20 lg:mt-32 flex-col border-t-2 border-yellow">
         {subscriptionsData.map((item) => (
-          <div
+          <Link
             key={item.id}
-            className="group py-4 sm:py-5 lg:py-6 px-4 sm:px-6 border-b-2 border-yellow transition-colors duration-200 hover:bg-yellow"
+            href={item.crmUrl?.trim() || DEFAULT_SUBSCRIPTION_URL}
+            className="group block py-4 sm:py-5 lg:py-6 px-4 sm:px-6 border-b-2 border-yellow transition-colors duration-200 hover:bg-yellow cursor-pointer"
           >
             <div className="flex max-w-2xl items-center justify-between mx-auto gap-4">
               <span className="text-yellow group-hover:text-gray font-semibold text-xl uppercase tracking-wider transition-colors duration-200">
                 {item.title}
               </span>
-              <span className="text-yellow group-hover:text-gray font-semibold text-xl  uppercase tracking-wider transition-colors duration-200 shrink-0">
+              <span className="text-yellow group-hover:text-gray font-semibold text-xl uppercase tracking-wider transition-colors duration-200 shrink-0">
                 {item.price} {item.period}
               </span>
             </div>
-          </div>
+          </Link>
         ))}
-
-        <Link
-          href="https://zachipka.gymsatellite.com/clients/auth"
-          className="w-full h-16 text-xl font-semibold text-gray bg-yellow cursor-pointer flex items-center justify-center"
-        >
-          ПРИДБАТИ
-        </Link>
       </div>
     </section>
   );

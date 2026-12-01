@@ -15,11 +15,11 @@ registerHooks({
 const { encrypt, decrypt } = await import('../../src/lib/auth.js');
 
 describe('lib/auth: encrypt / decrypt', () => {
-  test('U-01 round-trip keeps payload and sets iat + 15m exp', async () => {
+  test('U-01 round-trip keeps payload and sets iat + 1h exp', async () => {
     const token = await encrypt({ role: 'admin' });
     const payload = await decrypt(token);
     assert.equal(payload.role, 'admin');
-    assert.equal(payload.exp - payload.iat, 15 * 60);
+    assert.equal(payload.exp - payload.iat, 60 * 60);
     assert.equal(decodeJwt(token).header.alg, 'HS256');
   });
 

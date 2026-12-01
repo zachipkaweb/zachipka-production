@@ -197,7 +197,8 @@ export async function addTrainingPriceAction(categoryOrFormData) {
         description: null,
         price: 0,
         period: 'ГРН',
-        isActive: false, 
+        crmUrl: null,
+        isActive: false,
         orderIndex: nextOrder,
       };
     }

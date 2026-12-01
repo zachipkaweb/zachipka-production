@@ -7,7 +7,8 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
 const COOKIE_NAME = "admin_session";
-const EXPIRATION_TIME = "15m";
+const EXPIRATION_TIME = "1h";
+const EXPIRATION_MS = 60 * 60 * 1000;
 
 function getEncodedKey() {
   const secretKey = process.env.SESSION_SECRET;
@@ -17,7 +18,7 @@ function getEncodedKey() {
   return new TextEncoder().encode(secretKey);
 }
 
-/** Signs a payload with HS256 algorithm and a 15-minute expiration time */
+/** Signs a payload with HS256 algorithm and a 1-hour expiration time */
 export async function encrypt(payload) {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
@@ -41,7 +42,7 @@ export async function decrypt(token) {
 
 /** Creates a secure httpOnly cookie session for the authenticated admin */
 export async function createSession() {
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+  const expiresAt = new Date(Date.now() + EXPIRATION_MS);
   const sessionData = { role: "admin", expiresAt };
   const token = await encrypt(sessionData);
 

@@ -90,17 +90,17 @@ describe('Login: successful login and session cookie', () => {
     assert.equal(cookie.attributes.secure, true);
   });
 
-  test('L-13 cookie expires in ~15m', () => {
+  test('L-13 cookie expires in ~1h', () => {
     const expires = new Date(cookie.attributes.expires).getTime();
     const diffM = (expires - Date.now()) / 60_000;
-    assert.ok(diffM > 14 && diffM <= 15.1, `expires in ${diffM.toFixed(2)}m`);
+    assert.ok(diffM > 59 && diffM <= 60.1, `expires in ${diffM.toFixed(2)}m`);
   });
 
-  test('L-14 cookie value is an HS256 JWT with role=admin and 15m lifetime', () => {
+  test('L-14 cookie value is an HS256 JWT with role=admin and 1h lifetime', () => {
     const { header, payload } = decodeJwt(cookie.value);
     assert.equal(header.alg, 'HS256');
     assert.equal(payload.role, 'admin');
-    assert.equal(payload.exp - payload.iat, 900);
+    assert.equal(payload.exp - payload.iat, 3600);
   });
 
   test('L-15 issued cookie grants access to /admin', async () => {
