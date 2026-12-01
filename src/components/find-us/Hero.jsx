@@ -86,7 +86,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="w-full pt-16">
+        <div className="w-full pt-16 pb-0 sm:pb-16">
           <div className="container mx-auto mt-16 px-4 sm:px-6">
             <h2 className="text-xl my-8 sm:text-2xl lg:text-3xl text-yellow uppercase">
               Як до нас зайти
